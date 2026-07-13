@@ -1,0 +1,24 @@
+﻿@model WebApplication2.Models.ManageUserRolesViewModel
+@{
+    ViewData["Title"] = "Manage Roles";
+}
+
+<h1>Manage Roles for @Model.Email</h1>
+
+<form asp-action="ManageRoles" method="post">
+    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="Email" />
+
+    @for (int i = 0; i < Model.Roles.Count; i++)
+    {
+        <div class="form-check">
+            <input type="hidden" asp-for="Roles[i].RoleName" />
+            <input type="checkbox" class="form-check-input" asp-for="Roles[i].IsSelected" />
+            <label class="form-check-label">@Model.Roles[i].RoleName</label>
+        </div>
+    }
+
+    <br />
+    <button type="submit" class="btn btn-success">Save Roles</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
